@@ -3,107 +3,107 @@ name: tdd
 description: Desenvolvimento orientado a testes com loop red-green-refactor. Use quando o usuário quiser construir funcionalidades ou corrigir bugs usando TDD, mencionar "red-green-refactor", quiser testes de integração ou solicitar desenvolvimento test-first.
 ---
 
-# Desenvolvimento Orientado a Testes
+# Test-Driven Development
 
-## Filosofia
+## Philosophy
 
-**Princípio fundamental**: Testes devem verificar comportamento através de interfaces públicas, não detalhes de implementação. O código pode mudar completamente; os testes não deveriam.
+**Core principle**: Tests must verify behavior through public interfaces, not implementation details. Code can change completely; tests should not.
 
-**Bons testes** são no estilo integração: exercitam caminhos de código reais através de APIs públicas. Eles descrevem *o que* o sistema faz, não *como* ele faz. Um bom teste se lê como uma especificação — "usuário pode fazer checkout com carrinho válido" diz exatamente qual capacidade existe. Esses testes sobrevivem a refatorações porque não se importam com a estrutura interna.
+**Good tests** are integration-style: they exercise real code paths through public APIs. They describe *what* the system does, not *how* it does it. A good test reads like a specification — "user can check out with a valid cart" says exactly what capability exists. These tests survive refactoring because they don't care about internal structure.
 
-**Testes ruins** são acoplados à implementação. Eles mockam colaboradores internos, testam métodos privados ou verificam por meios externos (como consultar um banco de dados diretamente em vez de usar a interface). O sinal de alerta: seu teste quebra quando você refatora, mas o comportamento não mudou. Se você renomeia uma função interna e os testes falham, esses testes estavam testando implementação, não comportamento.
+**Bad tests** are coupled to implementation. They mock internal collaborators, test private methods, or verify via external means (like querying a database directly instead of using the interface). The red flag: your test breaks when you refactor, but the behavior hasn't changed. If you rename an internal function and tests fail, those tests were testing implementation, not behavior.
 
-Veja [testes.md](testes.md) para exemplos e [mocks.md](mocks.md) para diretrizes de mocking.
+See [tests.md](tests.md) for examples and [mocks.md](mocks.md) for mocking guidelines.
 
-## Anti-Padrão: Fatias Horizontais
+## Anti-Pattern: Horizontal Slicing
 
-**NÃO escreva todos os testes primeiro, depois toda a implementação.** Isso é "fatiamento horizontal" — tratar RED como "escrever todos os testes" e GREEN como "escrever todo o código."
+**DO NOT write all tests first, then all implementation.** This is "horizontal slicing" — treating RED as "write all tests" and GREEN as "write all code."
 
-Isso produz **testes ruins**:
+This produces **bad tests**:
 
-- Testes escritos em lote testam comportamento *imaginado*, não comportamento *real*
-- Você acaba testando o *formato* das coisas (estruturas de dados, assinaturas de funções) em vez de comportamento voltado ao usuário
-- Testes se tornam insensíveis a mudanças reais — passam quando o comportamento quebra, falham quando o comportamento está correto
-- Você ultrapassa seus faróis, se comprometendo com estrutura de teste antes de entender a implementação
+- Tests written in batch test *imagined* behavior, not *actual* behavior
+- You end up testing the *shape* of things (data structures, function signatures) instead of user-facing behavior
+- Tests become insensitive to real changes — they pass when behavior breaks, fail when behavior is correct
+- You outrun your headlights, committing to test structure before understanding implementation
 
-**Abordagem correta**: Fatias verticais via tracer bullets. Um teste → uma implementação → repita. Cada teste responde ao que você aprendeu do ciclo anterior. Como você acabou de escrever o código, sabe exatamente qual comportamento importa e como verificá-lo.
+**Correct approach**: Vertical slices via tracer bullets. One test → one implementation → repeat. Each test responds to what you learned from the previous cycle. Since you just wrote the code, you know exactly which behavior matters and how to verify it.
 
 ```
-ERRADO (horizontal):
+WRONG (horizontal):
   RED:   test1, test2, test3, test4, test5
   GREEN: impl1, impl2, impl3, impl4, impl5
 
-CERTO (vertical):
+RIGHT (vertical):
   RED→GREEN: test1→impl1
   RED→GREEN: test2→impl2
   RED→GREEN: test3→impl3
   ...
 ```
 
-## Fluxo de Trabalho
+## Workflow
 
-### 1. Planejamento
+### 1. Planning
 
-Ao explorar o código, use o glossário de domínio do projeto para que os nomes dos testes e o vocabulário das interfaces correspondam à linguagem do projeto, e respeite as ADRs na área em que está atuando.
+When exploring code, use the project's domain glossary so that test names and interface vocabulary match the project's language, and respect ADRs in the area you're working in.
 
-Antes de escrever qualquer código:
+Before writing any code:
 
-- [ ] Confirme com o usuário quais mudanças de interface são necessárias
-- [ ] Confirme com o usuário quais comportamentos testar (priorize)
-- [ ] Identifique oportunidades para [módulos profundos](modulos-profundos.md) (interface pequena, implementação profunda)
-- [ ] Projete interfaces para [testabilidade](design-de-interface.md)
-- [ ] Liste os comportamentos a testar (não passos de implementação)
-- [ ] Obtenha aprovação do usuário sobre o plano
+- [ ] Confirm with the user which interface changes are needed
+- [ ] Confirm with the user which behaviors to test (prioritize)
+- [ ] Identify opportunities for [deep modules](modulos-profundos.md) (small interface, deep implementation)
+- [ ] Design interfaces for [testability](design-de-interface.md)
+- [ ] List the behaviors to test (not implementation steps)
+- [ ] Get user approval on the plan
 
-Pergunte: "Como a interface pública deveria ser? Quais comportamentos são mais importantes testar?"
+Ask: "What should the public interface look like? Which behaviors are most important to test?"
 
-**Você não pode testar tudo.** Confirme com o usuário exatamente quais comportamentos mais importam. Foque o esforço de teste nos caminhos críticos e lógica complexa, não em cada caso limite possível.
+**You cannot test everything.** Confirm with the user exactly which behaviors matter most. Focus testing effort on critical paths and complex logic, not every possible edge case.
 
 ### 2. Tracer Bullet
 
-Escreva UM teste que confirma UMA coisa sobre o sistema:
+Write ONE test that confirms ONE thing about the system:
 
 ```
-RED:   Escreva teste para o primeiro comportamento → teste falha
-GREEN: Escreva código mínimo para passar → teste passa
+RED:   Write test for the first behavior → test fails
+GREEN: Write minimal code to pass → test passes
 ```
 
-Este é seu tracer bullet — prova que o caminho funciona ponta a ponta.
+This is your tracer bullet — it proves the path works end-to-end.
 
-### 3. Loop Incremental
+### 3. Incremental Loop
 
-Para cada comportamento restante:
-
-```
-RED:   Escreva próximo teste → falha
-GREEN: Código mínimo para passar → passa
-```
-
-Regras:
-
-- Um teste por vez
-- Apenas código suficiente para passar no teste atual
-- Não antecipe testes futuros
-- Mantenha testes focados em comportamento observável
-
-### 4. Refatorar
-
-Após todos os testes passarem, procure [candidatos a refatoração](refatoracao.md):
-
-- [ ] Extrair duplicação
-- [ ] Aprofundar módulos (mover complexidade para trás de interfaces simples)
-- [ ] Aplicar princípios SOLID onde natural
-- [ ] Considerar o que o código novo revela sobre o código existente
-- [ ] Executar testes após cada passo de refatoração
-
-**Nunca refatore durante o RED.** Chegue ao GREEN primeiro.
-
-## Checklist por Ciclo
+For each remaining behavior:
 
 ```
-[ ] Teste descreve comportamento, não implementação
-[ ] Teste usa apenas interface pública
-[ ] Teste sobreviveria a refatoração interna
-[ ] Código é mínimo para este teste
-[ ] Nenhuma funcionalidade especulativa adicionada
+RED:   Write next test → fails
+GREEN: Minimal code to pass → passes
+```
+
+Rules:
+
+- One test at a time
+- Only enough code to pass the current test
+- Do not anticipate future tests
+- Keep tests focused on observable behavior
+
+### 4. Refactor
+
+After all tests pass, look for [refactoring candidates](refatoracao.md):
+
+- [ ] Extract duplication
+- [ ] Deepen modules (move complexity behind simple interfaces)
+- [ ] Apply SOLID principles where natural
+- [ ] Consider what the new code reveals about existing code
+- [ ] Run tests after each refactoring step
+
+**Never refactor during RED.** Get to GREEN first.
+
+## Per-Cycle Checklist
+
+```
+[ ] Test describes behavior, not implementation
+[ ] Test uses only public interface
+[ ] Test would survive internal refactoring
+[ ] Code is minimal for this test
+[ ] No speculative functionality added
 ```

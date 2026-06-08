@@ -3,28 +3,28 @@ name: prototype
 description: Constrói um protótipo descartável para explorar um design antes de se comprometer com ele. Rotas entre dois ramos — um app de terminal interativo para questões de estado/lógica de negócio, ou várias variações de UI radicalmente diferentes alternáveis a partir de uma rota. Use quando o usuário quiser prototipar, validar um modelo de dados ou máquina de estados, esboçar uma UI, explorar opções de design, ou disser "prototipa isso", "me deixa brincar com isso", "tenta alguns designs".
 ---
 
-# Protótipo
+# Prototype
 
-Um protótipo é **código descartável que responde uma pergunta**. A pergunta decide o formato.
+A prototype is **throwaway code that answers a question**. The question decides the format.
 
-## Escolha um ramo
+## Pick a Branch
 
-Identifique qual pergunta está sendo respondida — a partir do prompt do usuário, do código ao redor, ou perguntando se o usuário estiver disponível:
+Identify which question is being answered — from the user's prompt, surrounding code, or by asking if the user is available:
 
-- **"Essa lógica / modelo de estado parece certo?"** → [LOGICA.md](LOGICA.md). Construa um mini app de terminal interativo que empurre a máquina de estados por casos difíceis de raciocinar no papel.
-- **"Como isso deveria parecer?"** → [UI.md](UI.md). Gere várias variações de UI radicalmente diferentes em uma única rota, alternáveis via parâmetro de URL e uma barra flutuante inferior.
+- **"Does this logic / state model seem right?"** → [LOGICA.md](LOGICA.md). Build an interactive terminal mini-app that pushes the state machine through cases that are hard to reason about on paper.
+- **"How should this look?"** → [UI.md](UI.md). Generate multiple radically different UI variations on a single route, toggleable via a URL parameter and a floating bottom bar.
 
-Os dois ramos produzem artefatos muito diferentes — errar isso desperdiça o protótipo inteiro. Se a pergunta for genuinamente ambígua e o usuário não estiver acessível, escolha por padrão o ramo que melhor combina com o código ao redor (um módulo backend → lógica; uma página ou componente → UI) e declare a suposição no topo do protótipo.
+The two branches produce very different artifacts — getting this wrong wastes the entire prototype. If the question is genuinely ambiguous and the user isn't reachable, default to the branch that best matches the surrounding code (a backend module → logic; a page or component → UI) and declare the assumption at the top of the prototype.
 
-## Regras que se aplicam a ambos
+## Rules That Apply to Both
 
-1. **Descartável desde o primeiro dia, e claramente marcado como tal.** Posicione o código do protótipo perto de onde ele será realmente usado (ao lado do módulo ou página para o qual está prototipando) para que o contexto seja óbvio — mas nomeie-o de forma que um leitor casual veja que é um protótipo, não produção. Para rotas de UI descartáveis, obedeça qualquer convenção de roteamento que o projeto já use; não invente uma nova estrutura de nível superior.
-2. **Um comando para executar.** O que quer que o task runner existente do projeto suporte — `pnpm <nome>`, `python <caminho>`, `bun <caminho>`, etc. O usuário deve poder iniciar sem pensar.
-3. **Sem persistência por padrão.** Estado vive em memória. Persistência é a coisa que o protótipo está *verificando*, não algo do qual deveria depender. Se a pergunta envolver explicitamente banco de dados, use um DB scratch ou um arquivo local com um nome claro de "PROTÓTIPO — me apague".
-4. **Pule o polimento.** Sem testes, sem tratamento de erros além do que torna o protótipo *executável*, sem abstrações. O ponto é aprender algo rápido e depois deletar.
-5. **Exponha o estado.** Após cada ação (lógica) ou em cada troca de variante (UI), imprima ou renderize o estado completo relevante para que o usuário possa ver o que mudou.
-6. **Delete ou absorva quando terminar.** Quando o protótipo tiver respondido sua pergunta, ou delete-o ou incorpore a decisão validada no código real — não o deixe apodrecendo no repositório.
+1. **Throwaway from day one, and clearly marked as such.** Place the prototype code near where it will actually be used (alongside the module or page you're prototyping for) so context is obvious — but name it so a casual reader sees it's a prototype, not production. For throwaway UI routes, obey whatever routing convention the project already uses; don't invent a new top-level structure.
+2. **One command to run.** Whatever the project's existing task runner supports — `pnpm <name>`, `python <path>`, `bun <path>`, etc. The user should be able to launch without thinking.
+3. **No persistence by default.** State lives in memory. Persistence is the thing the prototype is *checking*, not something it should depend on. If the question explicitly involves a database, use a scratch DB or a local file with a clear "PROTOTYPE — delete me" name.
+4. **Skip the polish.** No tests, no error handling beyond what makes the prototype *runnable*, no abstractions. The point is to learn something fast and then delete it.
+5. **Expose state.** After each action (logic) or on each variant switch (UI), print or render the full relevant state so the user can see what changed.
+6. **Delete or absorb when done.** Once the prototype has answered its question, either delete it or incorporate the validated decision into real code — don't leave it rotting in the repository.
 
-## Quando terminar
+## When Done
 
-A *resposta* é a única coisa que vale a pena guardar de um protótipo. Capture-a em algum lugar durável (mensagem de commit, ADR, issue, ou um `NOTAS.md` ao lado do protótipo) junto com a pergunta que ele estava respondendo. Se o usuário estiver por perto, essa captura é uma conversa rápida; se não, deixe o placeholder para que eles (ou você, na próxima passada) possam preencher o veredito antes de deletar o protótipo.
+The *answer* is the only thing worth keeping from a prototype. Capture it somewhere durable (commit message, ADR, issue, or a `NOTES.md` alongside the prototype) along with the question it was answering. If the user is around, this capture is a quick conversation; if not, leave the placeholder so they (or you, on the next pass) can fill in the verdict before deleting the prototype.

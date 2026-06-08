@@ -3,115 +3,115 @@ name: write-a-skill
 description: Crie novas skills de agente com estrutura adequada, disclosure progressivo e recursos empacotados. Use quando o usuário quiser criar, escrever ou construir uma nova skill.
 ---
 
-# Escrevendo Skills
+# Writing Skills
 
-## Processo
+## Process
 
-1. **Levantar requisitos** - pergunte ao usuário sobre:
-   - Qual tarefa/domínio a skill cobre?
-   - Quais casos de uso específicos ela deve tratar?
-   - Precisa de scripts executáveis ou apenas instruções?
-   - Algum material de referência para incluir?
+1. **Gather requirements** — ask the user about:
+   - What task/domain does the skill cover?
+   - What specific use cases should it handle?
+   - Does it need executable scripts or just instructions?
+   - Any reference material to include?
 
-2. **Criar rascunho da skill** - crie:
-   - SKILL.md com instruções concisas
-   - Arquivos de referência adicionais se o conteúdo exceder 500 linhas
-   - Scripts utilitários se operações determinísticas forem necessárias
+2. **Draft the skill** — create:
+   - SKILL.md with concise instructions
+   - Additional reference files if content exceeds 500 lines
+   - Utility scripts if deterministic operations are needed
 
-3. **Revisar com o usuário** - apresente o rascunho e pergunte:
-   - Isso cobre seus casos de uso?
-   - Algo faltando ou confuso?
-   - Alguma seção deveria ter mais/menos detalhes?
+3. **Review with the user** — present the draft and ask:
+   - Does this cover your use cases?
+   - Anything missing or confusing?
+   - Should any section have more/less detail?
 
-## Estrutura da Skill
+## Skill Structure
 
 ```
-nome-da-skill/
-├── SKILL.md           # Instruções principais (obrigatório)
-├── REFERENCIA.md      # Documentação detalhada (se necessário)
-├── EXEMPLOS.md        # Exemplos de uso (se necessário)
-└── scripts/           # Scripts utilitários (se necessário)
-    └── auxiliar.js
+skill-name/
+├── SKILL.md           # Core instructions (required)
+├── REFERENCE.md       # Detailed documentation (if needed)
+├── EXAMPLES.md        # Usage examples (if needed)
+└── scripts/           # Utility scripts (if needed)
+    └── helper.js
 ```
 
-## Template do SKILL.md
+## SKILL.md Template
 
 ```md
 ---
-name: nome-da-skill
-description: Descrição breve da capacidade. Use quando [gatilhos específicos].
+name: skill-name
+description: Brief description of the capability. Use when [specific triggers].
 ---
 
-# Nome da Skill
+# Skill Name
 
-## Início rápido
+## Quick start
 
-[Exemplo mínimo funcional]
+[Minimal working example]
 
-## Fluxos de trabalho
+## Workflows
 
-[Processos passo a passo com checklists para tarefas complexas]
+[Step-by-step processes with checklists for complex tasks]
 
-## Funcionalidades avançadas
+## Advanced features
 
-[Link para arquivos separados: Veja [REFERENCIA.md](REFERENCIA.md)]
+[Link to separate files: See [REFERENCE.md](REFERENCE.md)]
 ```
 
-## Requisitos da Descrição
+## Description Requirements
 
-A descrição é **a única coisa que seu agente vê** ao decidir qual skill carregar. Ela aparece no system prompt junto com todas as outras skills instaladas. Seu agente lê essas descrições e escolhe a skill relevante baseado na solicitação do usuário.
+The description is **the only thing your agent sees** when deciding which skill to load. It appears in the system prompt alongside all other installed skills. Your agent reads these descriptions and picks the relevant skill based on the user's request.
 
-**Objetivo**: Dar ao agente informação suficiente para saber:
+**Goal**: Give the agent enough information to know:
 
-1. Qual capacidade esta skill fornece
-2. Quando/por que acioná-la (palavras-chave específicas, contextos, tipos de arquivo)
+1. What capability this skill provides
+2. When/why to trigger it (specific keywords, contexts, file types)
 
-**Formato**:
+**Format**:
 
-- Máximo 1024 caracteres
-- Escreva em terceira pessoa
-- Primeira frase: o que faz
-- Segunda frase: "Use quando [gatilhos específicos]"
+- Maximum 1024 characters
+- Write in third person
+- First sentence: what it does
+- Second sentence: "Use when [specific triggers]"
 
-**Bom exemplo**:
-
-```
-Extrai texto e tabelas de arquivos PDF, preenche formulários, mescla documentos. Use quando trabalhar com arquivos PDF ou quando o usuário mencionar PDFs, formulários ou extração de documentos.
-```
-
-**Exemplo ruim**:
+**Good example**:
 
 ```
-Ajuda com documentos.
+Extracts text and tables from PDF files, fills forms, merges documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
 ```
 
-O exemplo ruim não dá ao agente nenhuma forma de distinguir esta skill de outras skills de documento.
+**Bad example**:
 
-## Quando Adicionar Scripts
+```
+Helps with documents.
+```
 
-Adicione scripts utilitários quando:
+The bad example gives the agent no way to distinguish this skill from other document skills.
 
-- A operação é determinística (validação, formatação)
-- O mesmo código seria gerado repetidamente
-- Erros precisam de tratamento explícito
+## When to Add Scripts
 
-Scripts economizam tokens e melhoram a confiabilidade comparado ao código gerado.
+Add utility scripts when:
 
-## Quando Dividir Arquivos
+- The operation is deterministic (validation, formatting)
+- The same code would be generated repeatedly
+- Errors need explicit handling
 
-Divida em arquivos separados quando:
+Scripts save tokens and improve reliability compared to generated code.
 
-- SKILL.md exceder 100 linhas
-- O conteúdo tem domínios distintos (ex: schemas de finanças vs vendas)
-- Funcionalidades avançadas raramente são necessárias
+## When to Split Files
 
-## Checklist de Revisão
+Split into separate files when:
 
-Após o rascunho, verifique:
+- SKILL.md exceeds 100 lines
+- Content has distinct domains (e.g., finance vs sales schemas)
+- Advanced features are rarely needed
 
-- [ ] Descrição inclui gatilhos ("Use quando...")
-- [ ] SKILL.md com menos de 100 linhas
-- [ ] Sem informações sensíveis ao tempo
-- [ ] Terminologia consistente
-- [ ] Exemplos concretos incluídos
-- [ ] Referências com um nível de profundidade
+## Review Checklist
+
+After drafting, verify:
+
+- [ ] Description includes triggers ("Use when...")
+- [ ] SKILL.md under 100 lines
+- [ ] No time-sensitive information
+- [ ] Consistent terminology
+- [ ] Concrete examples included
+- [ ] References one level deep

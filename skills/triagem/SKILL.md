@@ -3,101 +3,101 @@ name: triage
 description: Triagem de issues através de uma máquina de estados guiada por papéis de triagem. Use quando o usuário quiser criar uma issue, triar issues, revisar bugs ou funcionalidades recebidas, preparar issues para um agente AFK ou gerenciar fluxo de issues.
 ---
 
-# Triagem
+# Triage
 
-Movimente issues no tracker de issues do projeto através de uma pequena máquina de estados de papéis de triagem.
+Move issues through the project's issue tracker via a small state machine of triage roles.
 
-Todo comentário ou issue postada no tracker de issues durante a triagem **deve** começar com este aviso:
+Every comment or issue posted to the issue tracker during triage **must** begin with this notice:
 
 ```
-> *Este conteúdo foi gerado por IA durante a triagem.*
+> *This content was AI-generated during triage.*
 ```
 
-## Documentos de referência
+## Reference Documents
 
-- [BRIEF-AGENTE.md](BRIEF-AGENTE.md) — como escrever briefs duráveis para agentes
-- [FORA-DO-ESCOPO.md](FORA-DO-ESCOPO.md) — como funciona a base de conhecimento `.out-of-scope/`
+- [BRIEF-AGENTE.md](BRIEF-AGENTE.md) — how to write durable agent briefs
+- [FORA-DO-ESCOPO.md](FORA-DO-ESCOPO.md) — how the `.out-of-scope/` knowledge base works
 
-## Papéis (Roles)
+## Roles
 
-Dois papéis de **categoria**:
+Two **category** roles:
 
-- `bug` — algo está quebrado
-- `enhancement` — nova funcionalidade ou melhoria
+- `bug` — something is broken
+- `enhancement` — new feature or improvement
 
-Cinco papéis de **estado**:
+Five **state** roles:
 
-- `needs-triage` — mantenedor precisa avaliar
-- `needs-info` — aguardando mais informações do reporter
-- `ready-for-agent` — totalmente especificada, pronta para agente AFK
-- `ready-for-human` — precisa de implementação humana
-- `wontfix` — não será executada
+- `needs-triage` — maintainer needs to evaluate
+- `needs-info` — waiting for more information from the reporter
+- `ready-for-agent` — fully specified, ready for an AFK agent
+- `ready-for-human` — needs human implementation
+- `wontfix` — will not be done
 
-Toda issue triada deve carregar exatamente um papel de categoria e um papel de estado. Se papéis de estado conflitarem, sinalize e pergunte ao mantenedor antes de fazer qualquer outra coisa.
+Every triaged issue must carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
 
-Estes são nomes canônicos de papéis — as strings reais de labels usadas no tracker de issues podem ser diferentes. O mapeamento deve ter sido fornecido a você — execute `/setup-matt-pocock-skills` se não.
+These are canonical role names — the actual label strings used in the issue tracker may differ. The mapping should have been provided to you — run `/setup-matt-pocock-skills` if not.
 
-Transições de estado: uma issue sem label normalmente vai para `needs-triage` primeiro; de lá move para `needs-info`, `ready-for-agent`, `ready-for-human` ou `wontfix`. `needs-info` retorna para `needs-triage` quando o reporter responde. O mantenedor pode sobrescrever a qualquer momento — sinalize transições que pareçam incomuns e pergunte antes de prosseguir.
+State transitions: an unlabeled issue typically goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` when the reporter responds. The maintainer can override at any time — flag transitions that look unusual and ask before proceeding.
 
-## Invocação
+## Invocation
 
-O mantenedor invoca `/triage` e descreve o que quer em linguagem natural. Interprete a solicitação e aja. Exemplos:
+The maintainer invokes `/triage` and describes what they want in natural language. Interpret the request and act. Examples:
 
-- "Me mostra tudo que precisa da minha atenção"
-- "Vamos ver a #42"
-- "Move a #42 para ready-for-agent"
-- "O que está pronto para os agentes pegarem?"
+- "Show me everything that needs my attention"
+- "Let's look at #42"
+- "Move #42 to ready-for-agent"
+- "What's ready for agents to pick up?"
 
-## Mostrar o que precisa de atenção
+## Show What Needs Attention
 
-Consulte o tracker de issues e apresente três buckets, mais antigos primeiro:
+Query the issue tracker and present three buckets, oldest first:
 
-1. **Sem label** — nunca triada.
-2. **`needs-triage`** — avaliação em andamento.
-3. **`needs-info` com atividade do reporter desde as últimas notas de triagem** — precisa de reavaliação.
+1. **Unlabeled** — never triaged.
+2. **`needs-triage`** — evaluation in progress.
+3. **`needs-info` with reporter activity since last triage notes** — needs re-evaluation.
 
-Mostre contagens e um resumo de uma linha por issue. Deixe o mantenedor escolher.
+Show counts and a one-line summary per issue. Let the maintainer choose.
 
-## Triar uma issue específica
+## Triage a Specific Issue
 
-1. **Coletar contexto.** Leia a issue completa (corpo, comentários, labels, reporter, datas). Parseie quaisquer notas de triagem anteriores para não reperguntar questões resolvidas. Explore o código usando o glossário de domínio do projeto, respeitando ADRs na área. Leia `.out-of-scope/*.md` e exponha qualquer rejeição anterior que se pareça com esta issue.
+1. **Gather context.** Read the full issue (body, comments, labels, reporter, dates). Parse any previous triage notes so you don't re-ask resolved questions. Explore the code using the project's domain glossary, respecting ADRs in the area. Read `.out-of-scope/*.md` and surface any prior rejection that resembles this issue.
 
-2. **Recomendar.** Diga ao mantenedor sua recomendação de categoria e estado com justificativa, mais um breve resumo do código relevante para a issue. Aguarde orientação.
+2. **Recommend.** Tell the maintainer your category and state recommendation with rationale, plus a brief summary of the code relevant to the issue. Wait for guidance.
 
-3. **Reproduzir (apenas bugs).** Antes de qualquer sabatina, tente a reprodução: leia os passos do reporter, traceje o código relevante, execute testes ou comandos. Reporte o que aconteceu — reprodução bem-sucedida com caminho de código, reprodução falha, ou detalhes insuficientes (um forte sinal de `needs-info`). Uma reprodução confirmada gera um brief de agente muito mais forte.
+3. **Reproduce (bugs only).** Before any grilling, attempt reproduction: read the reporter's steps, trace the relevant code, run tests or commands. Report what happened — successful reproduction with code path, failed reproduction, or insufficient details (a strong signal for `needs-info`). A confirmed reproduction produces a much stronger agent brief.
 
-4. **Sabatinar (se necessário).** Se a issue precisar de mais detalhamento, execute uma sessão `/entrevista-com-docs`.
+4. **Grill (if needed).** If the issue needs further elaboration, run a `/entrevista-com-docs` session.
 
-5. **Aplicar o resultado:**
-   - `ready-for-agent` — poste um comentário de brief de agente ([BRIEF-AGENTE.md](BRIEF-AGENTE.md)).
-   - `ready-for-human` — mesma estrutura de um brief de agente, mas observe por que não pode ser delegada (decisões de julgamento, acesso externo, decisões de design, teste manual).
-   - `needs-info` — poste notas de triagem (template abaixo).
-   - `wontfix` (bug) — explicação educada, então feche.
-   - `wontfix` (enhancement) — escreva em `.out-of-scope/`, referencie em um comentário, então feche ([FORA-DO-ESCOPO.md](FORA-DO-ESCOPO.md)).
-   - `needs-triage` — aplique o papel. Comentário opcional se houver progresso parcial.
+5. **Apply the outcome:**
+   - `ready-for-agent` — post an agent brief comment ([BRIEF-AGENTE.md](BRIEF-AGENTE.md)).
+   - `ready-for-human` — same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
+   - `needs-info` — post triage notes (template below).
+   - `wontfix` (bug) — polite explanation, then close.
+   - `wontfix` (enhancement) — write to `.out-of-scope/`, reference in a comment, then close ([FORA-DO-ESCOPO.md](FORA-DO-ESCOPO.md)).
+   - `needs-triage` — apply the role. Optional comment if there's partial progress.
 
-## Sobrescrita rápida de estado
+## Quick State Override
 
-Se o mantenedor disser "move #42 para ready-for-agent", confie e aplique o papel diretamente. Confirme o que você está prestes a fazer (mudanças de papel, comentário, fechamento), então aja. Pule a sabatina. Se mover para `ready-for-agent` sem sessão de sabatina, pergunte se querem escrever um brief de agente.
+If the maintainer says "move #42 to ready-for-agent", trust it and apply the role directly. Confirm what you're about to do (role changes, comment, closure), then act. Skip the grilling. If moving to `ready-for-agent` without a grilling session, ask if they want an agent brief written.
 
-## Template de needs-info
+## Needs-Info Template
 
 ```markdown
-## Notas de Triagem
+## Triage Notes
 
-**O que já estabelecemos:**
+**What we've established:**
 
-- ponto 1
-- ponto 2
+- point 1
+- point 2
 
-**O que ainda precisamos de você (@reporter):**
+**What we still need from you (@reporter):**
 
-- pergunta 1
-- pergunta 2
+- question 1
+- question 2
 ```
 
-Capture tudo resolvido durante a sabatina em "o que já estabelecemos" para que o trabalho não seja perdido. As perguntas devem ser específicas e acionáveis, não "por favor forneça mais informações".
+Capture everything resolved during grilling under "what we've established" so the work isn't lost. Questions should be specific and actionable, not "please provide more information."
 
-## Retomar uma sessão anterior
+## Resume a Previous Session
 
-Se existirem notas de triagem anteriores na issue, leia-as, verifique se o reporter respondeu alguma pergunta pendente e apresente um quadro atualizado antes de continuar. Não repergunte questões resolvidas.
+If previous triage notes exist on the issue, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Do not re-ask resolved questions.

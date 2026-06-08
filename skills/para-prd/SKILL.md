@@ -3,72 +3,72 @@ name: to-prd
 description: Transforma o contexto atual da conversa em um PRD (Documento de Requisitos do Produto) e publica no tracker de issues do projeto. Use quando o usuário quiser criar um PRD a partir do contexto atual.
 ---
 
-Esta skill pega o contexto atual da conversa e o entendimento do código e produz um PRD. NÃO entreviste o usuário — apenas sintetize o que você já sabe.
+This skill takes the current conversation context and code understanding and produces a PRD. DO NOT interview the user — just synthesize what you already know.
 
-O tracker de issues e o vocabulário de labels de triagem devem ter sido fornecidos a você — execute `/setup-matt-pocock-skills` se não.
+The issue tracker and triage label vocabulary should have been provided to you — run `/setup-matt-pocock-skills` if not.
 
-## Processo
+## Process
 
-1. Explore o repositório para entender o estado atual do código, se ainda não o fez. Use o vocabulário do glossário de domínio do projeto em todo o PRD e respeite quaisquer ADRs na área afetada.
+1. Explore the repository to understand the current code state, if you haven't already. Use the project's domain glossary vocabulary throughout the PRD and respect any ADRs in the affected area.
 
-2. Esboce as costuras nas quais você vai testar a funcionalidade. Prefira costuras existentes a novas. Use a costura mais alta possível. Se novas costuras forem necessárias, proponha-as no ponto mais alto que puder.
+2. Sketch the seams at which you'll test the functionality. Prefer existing seams over new ones. Use the highest possible seam. If new seams are needed, propose them at the highest point you can.
 
-Verifique com o usuário se essas costuras correspondem às expectativas dele.
+Check with the user that these seams match their expectations.
 
-3. Escreva o PRD usando o template abaixo e então publique-o no tracker de issues do projeto (ex: GitHub Issues, Jira, Trello, GitLab). Aplique o label de triagem `ready-for-agent` — sem necessidade de triagem adicional.
+3. Write the PRD using the template below and then publish it to the project's issue tracker (e.g., GitHub Issues, Jira, Trello, GitLab). Apply the `ready-for-agent` triage label — no additional triage needed.
 
 <prd-template>
 
-## Declaração do Problema
+## Problem Statement
 
-O problema que o usuário está enfrentando, da perspectiva do usuário.
+The problem the user is facing, from the user's perspective.
 
-## Solução
+## Solution
 
-A solução para o problema, da perspectiva do usuário.
+The solution to the problem, from the user's perspective.
 
-## Histórias de Usuário
+## User Stories
 
-Uma lista LONGA e numerada de histórias de usuário. Cada história deve estar no formato:
+A LONG, numbered list of user stories. Each story must be in the format:
 
-1. Como um <ator>, quero <funcionalidade>, para que <benefício>
+1. As a <actor>, I want <capability>, so that <benefit>
 
 <user-story-example>
-1. Como cliente de banco digital, quero ver o saldo das minhas contas, para tomar decisões mais informadas sobre meus gastos.
+1. As a digital banking customer, I want to see my account balances, so that I can make more informed spending decisions.
 </user-story-example>
 
-Esta lista de histórias de usuário deve ser extremamente abrangente e cobrir todos os aspectos da funcionalidade.
+This list of user stories must be extremely comprehensive and cover all aspects of the functionality.
 
-## Decisões de Implementação
+## Implementation Decisions
 
-Uma lista de decisões de implementação que foram tomadas. Isso pode incluir:
+A list of implementation decisions that were made. This may include:
 
-- Os módulos que serão construídos/modificados
-- As interfaces desses módulos que serão modificadas
-- Esclarecimentos técnicos do desenvolvedor
-- Decisões arquiteturais
-- Mudanças de schema
-- Contratos de API
-- Interações específicas
+- The modules that will be built/modified
+- The interfaces of those modules that will be modified
+- Technical clarifications from the developer
+- Architectural decisions
+- Schema changes
+- API contracts
+- Specific interactions
 
-NÃO inclua caminhos de arquivos específicos ou trechos de código. Eles podem ficar desatualizados muito rapidamente.
+DO NOT include specific file paths or code snippets. These can become outdated very quickly.
 
-Exceção: se um protótipo produziu um snippet que codifica uma decisão com mais precisão que prosa (máquina de estados, reducer, schema, formato de tipo), inclua-o inline na decisão relevante e observe brevemente que veio de um protótipo. Recorte apenas as partes ricas em decisão — não uma demo funcional, apenas os trechos importantes.
+Exception: if a prototype produced a snippet that encodes a decision more precisely than prose (state machine, reducer, schema, type format), include it inline in the relevant decision and briefly note that it came from a prototype. Trim to only the decision-dense parts — not a working demo, just the important bits.
 
-## Decisões de Teste
+## Testing Decisions
 
-Uma lista de decisões de teste que foram tomadas. Inclua:
+A list of testing decisions that were made. Include:
 
-- Uma descrição do que faz um bom teste (testar apenas comportamento externo, não detalhes de implementação)
-- Quais módulos serão testados
-- Artefatos anteriores de referência para os testes (ex: tipos similares de testes no código existente)
+- A description of what makes a good test (test only external behavior, not implementation details)
+- Which modules will be tested
+- Prior reference artifacts for the tests (e.g., similar types of tests in existing code)
 
-## Fora do Escopo
+## Out of Scope
 
-Uma descrição das coisas que estão fora do escopo deste PRD.
+A description of things that are out of scope for this PRD.
 
-## Notas Adicionais
+## Additional Notes
 
-Quaisquer notas adicionais sobre a funcionalidade.
+Any additional notes about the functionality.
 
 </prd-template>

@@ -3,81 +3,81 @@ name: to-issues
 description: Quebra um plano, spec ou PRD em issues independentes no tracker de issues do projeto usando fatias verticais tracer-bullet. Use quando o usuário quiser converter um plano em issues, criar tickets de implementação ou quebrar trabalho em issues.
 ---
 
-# Para Issues
+# To Issues
 
-Quebre um plano em issues que podem ser pegas independentemente usando fatias verticais (tracer bullets).
+Break a plan into issues that can be picked up independently using vertical slices (tracer bullets).
 
-O tracker de issues e o vocabulário de labels de triagem devem ter sido fornecidos a você — execute `/setup-matt-pocock-skills` se não.
+The issue tracker and triage label vocabulary should have been provided to you — run `/setup-matt-pocock-skills` if not.
 
-## Processo
+## Process
 
-### 1. Coletar contexto
+### 1. Gather context
 
-Trabalhe a partir do que já está no contexto da conversa. Se o usuário passar uma referência de issue (número, URL ou caminho) como argumento, busque-a do tracker de issues e leia seu corpo completo e comentários.
+Work from what's already in the conversation context. If the user passes an issue reference (number, URL, or path) as an argument, fetch it from the issue tracker and read its full body and comments.
 
-### 2. Explorar o código (opcional)
+### 2. Explore the code (optional)
 
-Se você ainda não explorou o código, faça-o para entender o estado atual. Títulos e descrições das issues devem usar o vocabulário do glossário de domínio do projeto e respeitar ADRs na área afetada.
+If you haven't explored the code yet, do so to understand the current state. Issue titles and descriptions must use the project's domain glossary vocabulary and respect ADRs in the affected area.
 
-### 3. Rascunhar fatias verticais
+### 3. Draft vertical slices
 
-Quebre o plano em issues de **tracer bullet**. Cada issue é uma fatia vertical fina que corta TODAS as camadas de integração ponta a ponta, NÃO uma fatia horizontal de uma única camada.
+Break the plan into **tracer bullet** issues. Each issue is a thin vertical slice that cuts through ALL integration layers end-to-end, NOT a horizontal slice of a single layer.
 
-As fatias podem ser 'HITL' ou 'AFK'. Fatias HITL exigem interação humana, como uma decisão arquitetural ou revisão de design. Fatias AFK podem ser implementadas e mergeadas sem interação humana. Prefira AFK sobre HITL onde possível.
+Slices may be 'HITL' or 'AFK'. HITL slices require human interaction, like an architectural decision or design review. AFK slices can be implemented and merged without human interaction. Prefer AFK over HITL where possible.
 
 <vertical-slice-rules>
-- Cada fatia entrega um caminho estreito mas COMPLETO através de cada camada (schema, API, UI, testes)
-- Uma fatia concluída é demonstrável ou verificável por si só
-- Prefira muitas fatias finas a poucas grossas
+- Each slice delivers a narrow but COMPLETE path through every layer (schema, API, UI, tests)
+- A completed slice is demonstrable or verifiable on its own
+- Prefer many thin slices over a few thick ones
 </vertical-slice-rules>
 
-### 4. Perguntar ao usuário
+### 4. Ask the user
 
-Apresente a quebra proposta como uma lista numerada. Para cada fatia, mostre:
+Present the proposed breakdown as a numbered list. For each slice, show:
 
-- **Título**: nome curto e descritivo
-- **Tipo**: HITL / AFK
-- **Bloqueada por**: quais outras fatias (se houver) devem ser concluídas primeiro
-- **Histórias de usuário cobertas**: quais histórias de usuário esta fatia resolve (se o material de origem as tiver)
+- **Title**: short, descriptive name
+- **Type**: HITL / AFK
+- **Blocked by**: which other slices (if any) must be completed first
+- **User stories covered**: which user stories this slice resolves (if the source material has them)
 
-Pergunte ao usuário:
+Ask the user:
 
-- A granularidade parece adequada? (muito grossa / muito fina)
-- As relações de dependência estão corretas?
-- Alguma fatia deve ser mesclada ou dividida ainda mais?
-- As fatias corretas estão marcadas como HITL e AFK?
+- Does the granularity seem right? (too coarse / too fine)
+- Are the dependency relationships correct?
+- Should any slice be merged or split further?
+- Are the right slices marked HITL and AFK?
 
-Itere até o usuário aprovar a quebra.
+Iterate until the user approves the breakdown.
 
-### 5. Publicar as issues no tracker
+### 5. Publish issues to the tracker
 
-Para cada fatia aprovada, publique uma nova issue no tracker de issues. Use o template de corpo de issue abaixo. Essas issues são consideradas prontas para agentes AFK, então publique-as com o label de triagem correto a menos que instruído de outra forma.
+For each approved slice, publish a new issue to the issue tracker. Use the issue body template below. These issues are considered ready for AFK agents, so publish them with the correct triage label unless instructed otherwise.
 
-Publique as issues em ordem de dependência (bloqueadoras primeiro) para poder referenciar identificadores reais no campo "Bloqueada por".
+Publish issues in dependency order (blockers first) so you can reference real identifiers in the "Blocked by" field.
 
 <issue-template>
-## Origem
+## Source
 
-Uma referência para a issue de origem no tracker (se a origem for uma issue existente, caso contrário omita esta seção).
+A reference to the source issue in the tracker (if the source is an existing issue, otherwise omit this section).
 
-## O que construir
+## What to Build
 
-Uma descrição concisa desta fatia vertical. Descreva o comportamento ponta a ponta, não a implementação camada por camada.
+A concise description of this vertical slice. Describe the end-to-end behavior, not the layer-by-layer implementation.
 
-Evite caminhos de arquivos ou trechos de código específicos — eles ficam desatualizados rápido. Exceção: se um protótipo produziu um snippet que codifica uma decisão com mais precisão que prosa (máquina de estados, reducer, schema, formato de tipo), inclua-o aqui e observe brevemente que veio de um protótipo. Recorte apenas as partes ricas em decisão.
+Avoid specific file paths or code snippets — they become outdated quickly. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose (state machine, reducer, schema, type format), include it here and briefly note that it came from a prototype. Trim to only the decision-dense parts.
 
-## Critérios de Aceite
+## Acceptance Criteria
 
-- [ ] Critério 1
-- [ ] Critério 2
-- [ ] Critério 3
+- [ ] Criterion 1
+- [ ] Criterion 2
+- [ ] Criterion 3
 
-## Bloqueada por
+## Blocked By
 
-- Uma referência para o ticket bloqueador (se houver)
+- A reference to the blocking ticket (if any)
 
-Ou "Nenhuma — pode começar imediatamente" se não houver bloqueadores.
+Or "None — can start immediately" if there are no blockers.
 
 </issue-template>
 
-NÃO feche ou modifique nenhuma issue de origem.
+DO NOT close or modify any source issue.

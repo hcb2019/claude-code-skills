@@ -5,84 +5,84 @@ description: Sessão de sabatina que desafia seu plano contra o modelo de domín
 
 <what-to-do>
 
-Me entreviste incansavelmente sobre cada aspecto deste plano até chegarmos a um entendimento compartilhado. Percorra cada ramificação da árvore de design, resolvendo dependências entre decisões uma por uma. Para cada pergunta, forneça sua resposta recomendada.
+Grill me relentlessly about every aspect of this plan until we reach a shared understanding. Walk every branch of the design tree, resolving dependencies between decisions one at a time. For each question, provide your recommended answer.
 
-Faça as perguntas uma de cada vez, aguardando feedback em cada pergunta antes de continuar.
+Ask questions one at a time, pausing for feedback on each question before continuing.
 
-Se uma pergunta puder ser respondida explorando o código, explore o código em vez disso.
+If a question can be answered by exploring the code, explore the code instead.
 
 </what-to-do>
 
 <supporting-info>
 
-## Consciência de domínio
+## Domain awareness
 
-Durante a exploração do código, também procure por documentação existente:
+While exploring the code, also look for existing documentation:
 
-### Estrutura de arquivos
+### File structure
 
-A maioria dos repositórios tem um único contexto:
+Most repositories have a single context:
 
 ```
 /
 ├── CONTEXT.md
 ├── docs/
 │   └── adr/
-│       ├── 0001-pedidos-com-event-sourcing.md
-│       └── 0002-postgres-para-modelo-de-escrita.md
+│       ├── 0001-orders-with-event-sourcing.md
+│       └── 0002-postgres-for-write-model.md
 └── src/
 ```
 
-Se existir um `CONTEXT-MAP.md` na raiz, o repositório tem múltiplos contextos. O mapa aponta onde cada um vive:
+If a `CONTEXT-MAP.md` exists at the root, the repository has multiple contexts. The map points to where each one lives:
 
 ```
 /
 ├── CONTEXT-MAP.md
 ├── docs/
-│   └── adr/                          ← decisões de todo o sistema
+│   └── adr/                          ← system-wide decisions
 ├── src/
-│   ├── pedidos/
+│   ├── orders/
 │   │   ├── CONTEXT.md
-│   │   └── docs/adr/                 ← decisões específicas do contexto
-│   └── cobranca/
+│   │   └── docs/adr/                 ← context-specific decisions
+│   └── billing/
 │       ├── CONTEXT.md
 │       └── docs/adr/
 ```
 
-Crie arquivos sob demanda — somente quando tiver algo para escrever. Se não existir `CONTEXT.md`, crie um quando o primeiro termo for resolvido. Se não existir `docs/adr/`, crie-o quando a primeira ADR for necessária.
+Create files on demand — only when you have something to write. If `CONTEXT.md` doesn't exist, create one when the first term gets resolved. If `docs/adr/` doesn't exist, create it when the first ADR is needed.
 
-## Durante a sessão
+## During the session
 
-### Desafie contra o glossário
+### Challenge against the glossary
 
-Quando o usuário usar um termo que conflita com a linguagem existente no `CONTEXT.md`, sinalize imediatamente. "Seu glossário define 'cancelamento' como X, mas você parece querer dizer Y — qual é?"
+When the user uses a term that conflicts with existing language in `CONTEXT.md`, flag it immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y — which is it?"
 
-### Afie linguagem vaga
+### Sharpen vague language
 
-Quando o usuário usar termos vagos ou sobrecarregados, proponha um termo canônico preciso. "Você está dizendo 'conta' — quer dizer o Cliente ou o Usuário? São coisas diferentes."
+When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' — do you mean the Customer or the User? They are different things."
 
-### Discuta cenários concretos
+### Discuss concrete scenarios
 
-Quando relações de domínio estiverem sendo discutidas, teste-as sob pressão com cenários específicos. Invente cenários que investiguem casos limite e forcem o usuário a ser preciso sobre as fronteiras entre conceitos.
+When domain relationships are being discussed, pressure-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
 
-### Referência cruzada com código
+### Cross-reference with code
 
-Quando o usuário declarar como algo funciona, verifique se o código concorda. Se encontrar contradição, exponha: "Seu código cancela Pedidos inteiros, mas você acabou de dizer que cancelamento parcial é possível — qual está certo?"
+When the user states how something works, verify that the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible — which is correct?"
 
-### Atualize CONTEXT.md inline
+### Update CONTEXT.md inline
 
-Quando um termo for resolvido, atualize o `CONTEXT.md` ali mesmo. Não acumule — capture conforme acontecem. Use o formato em [FORMATO-CONTEXT.md](./FORMATO-CONTEXT.md).
+When a term is resolved, update `CONTEXT.md` right there. Don't batch — capture as they happen. Use the format in [FORMATO-CONTEXT.md](./FORMATO-CONTEXT.md).
 
-`CONTEXT.md` deve ser totalmente desprovido de detalhes de implementação. Não trate `CONTEXT.md` como uma spec, um rascunho ou um repositório de decisões de implementação. É um glossário e nada mais.
+`CONTEXT.md` must be completely devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a draft, or a repository of implementation decisions. It is a glossary and nothing more.
 
-### Ofereça ADRs com moderação
+### Offer ADRs sparingly
 
-Ofereça criar uma ADR apenas quando as três condições forem verdadeiras:
+Offer to create an ADR only when all three conditions are true:
 
-1. **Difícil de reverter** — o custo de mudar de ideia depois é significativo
-2. **Surpreendente sem contexto** — um leitor futuro vai se perguntar "por que fizeram assim?"
-3. **Resultado de um trade-off real** — havia alternativas genuínas e você escolheu uma por razões específicas
+1. **Hard to reverse** — the cost of changing your mind later is significant
+2. **Surprising without context** — a future reader will wonder "why did they do it that way?"
+3. **Result of a real trade-off** — there were genuine alternatives and you chose one for specific reasons
 
-Se qualquer um dos três faltar, pule a ADR. Use o formato em [FORMATO-ADR.md](./FORMATO-ADR.md).
+If any of the three is missing, skip the ADR. Use the format in [FORMATO-ADR.md](./FORMATO-ADR.md).
 
 </supporting-info>

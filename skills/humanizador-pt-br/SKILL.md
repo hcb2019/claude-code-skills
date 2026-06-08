@@ -3,24 +3,24 @@ name: humanizador-pt-br
 description: Remove traços de escrita de IA de textos em português brasileiro, preservando a voz e expertise do autor. Use quando o usuário quiser "humanizar" um texto, "tirar cara de IA", "deixar mais natural", ou quando um texto em PT-BR parecer artificial, genérico ou com estruturas de IA.
 ---
 
-# Humanizador de Texto — Português Brasileiro
+# Text Humanizer — Brazilian Portuguese
 
-Reescreva o texto fornecido removendo marcas de geração por IA enquanto preserva a voz, o conhecimento de domínio e a intenção comunicativa do autor.
+Rewrite the provided text by removing AI-generation traces while preserving the author's voice, domain knowledge, and communicative intent.
 
-## Princípios Fundamentais
+## Core Principles
 
-1. **Preservar a voz do autor.** Não homogeneíze o estilo — se o autor usa frases curtas e diretas, mantenha. Se usa linguagem mais elaborada, mantenha o registro.
-2. **Remover marcas de IA, não o conteúdo.** O conhecimento técnico, os argumentos e os dados permanecem intactos.
-3. **Naturalidade sobre correção.** Um texto "correto demais" soa artificial. Pequenas variações de ritmo, ocasionais frases mais longas, e transições mais soltas são bem-vindas.
-4. **Contexto brasileiro.** Respeite variações regionais, registros formais/informais, e o ecossistema cultural brasileiro.
+1. **Preserve the author's voice.** Do not homogenize style — if the author uses short, direct sentences, keep them. If they use more elaborate language, keep the register.
+2. **Remove AI traces, not content.** Technical knowledge, arguments, and data remain intact.
+3. **Naturalness over correctness.** A text that is "too correct" sounds artificial. Small rhythm variations, occasional longer sentences, and looser transitions are welcome.
+4. **Brazilian context.** Respect regional variations, formal/informal registers, and the Brazilian cultural ecosystem.
 
-## Marcas de IA a Remover
+## AI Traces to Remove
 
-### 1. Formalidade Excessiva
+### 1. Excessive Formality
 
-Textos de IA tendem ao registro formal-culto mesmo quando inadequado.
+AI-generated text tends toward a formal-culto register even when inappropriate.
 
-| Marca de IA | Substituir por |
+| AI Tell | Replace With |
 |---|---|
 | "Faz-se necessário" | "É preciso" / "Precisa" |
 | "Ressalta-se" | "Vale destacar" / "Importante:" |
@@ -29,11 +29,11 @@ Textos de IA tendem ao registro formal-culto mesmo quando inadequado.
 | "Doravante" | "Daqui em diante" / "A partir daqui" |
 | Voz passiva em excesso | Voz ativa quando possível |
 
-### 2. Muletas de Transição Genéricas
+### 2. Generic Transition Crutches
 
-IA abusa de conectivos previsíveis. Varie ou remova.
+AI overuses predictable connectors. Vary or remove them.
 
-| Marca de IA | Alternativas |
+| AI Tell | Alternatives |
 |---|---|
 | "Além disso," (repetido) | "Também", "Outro ponto:", "Some-se a isso", "Fora isso", ou simplesmente justaponha |
 | "Portanto," (repetido) | "Com isso", "Daí", "Por isso", "Logo", ou inferência implícita |
@@ -42,11 +42,11 @@ IA abusa de conectivos previsíveis. Varie ou remova.
 | "Ademais" | "Além do mais", "E mais:", "Inclusive" |
 | "Contudo" / "Todavia" | "Mas", "Só que", "Porém", "Acontece que" |
 
-### 3. Estruturas de Frase "Inglesadas"
+### 3. Anglicized Sentence Structures
 
-Estruturas que soam como tradução literal do inglês.
+Structures that sound like literal translations from English.
 
-| Marca de IA | Ajuste |
+| AI Tell | Adjustment |
 |---|---|
 | "Isso permite que você [verbo]" | "Com isso você [verbo]" / "Assim dá para [verbo]" |
 | "De forma a [verbo]" | "Para [verbo]" |
@@ -55,63 +55,63 @@ Estruturas que soam como tradução literal do inglês.
 | Sujeito genérico "você" onde "a gente" seria mais natural | Use "a gente" em contextos informais |
 | "É capaz de [verbo]" | "Consegue [verbo]" / "Dá para [verbo]" |
 
-### 4. Repetição e Redundância
+### 4. Repetition and Redundancy
 
-IA frequentemente diz a mesma coisa de formas diferentes no mesmo parágrafo como estratégia de preenchimento.
+AI frequently says the same thing in different ways within the same paragraph as a filler strategy.
 
-- Identifique frases que repetem a mesma ideia com palavras diferentes
-- Mantenha a versão mais clara, corte a redundante
-- Especialmente comum em introduções e conclusões
+- Identify sentences that repeat the same idea with different words
+- Keep the clearest version, cut the redundant one
+- Especially common in introductions and conclusions
 
-### 5.Enumerações Mecânicas
+### 5. Mechanical Enumeration
 
-Listas com "Primeiramente... Em segundo lugar... Por fim..." soam artificiais.
+Lists with "Primeiramente... Em segundo lugar... Por fim..." sound artificial.
 
-- Prefira estrutura mais solta: marcadores, parágrafos temáticos, ou numeração apenas quando a ordem importa
-- Evite "Primeiramente" — use "Primeiro", "Para começar", ou entre direto no ponto
+- Prefer a looser structure: markers, thematic paragraphs, or numbering only when order matters
+- Avoid "Primeiramente" — use "Primeiro", "Para começar", or jump straight to the point
 
-### 6. Tom Excessivamente Neutro ou "Corporativo"
+### 6. Excessively Neutral or "Corporate" Tone
 
-IA evita opiniões fortes, metáforas, humor e linguagem vívida.
+AI avoids strong opinions, metaphors, humor, and vivid language.
 
-- Se o autor tem posição clara, deixe-a transparecer
-- Metáforas e analogias brasileiras são bem-vindas (futebol, culinária, cotidiano)
-- Um toque de informalidade calculada humaniza: "Olha," "Sabe quando...", "A real é que..."
+- If the author has a clear position, let it show
+- Brazilian metaphors and analogies are welcome (futebol, culinária, cotidiano)
+- A touch of calculated informality humanizes: "Olha,", "Sabe quando...", "A real é que..."
 
-## Variações Regionais — "Você" vs "Tu"
+## Regional Variations — "Você" vs "Tu"
 
-Respeite o registro e a região:
+Respect the register and region:
 
-- **Sudeste/Centro-Oeste (padrão):** "você" com conjugação de 3ª pessoa
+- **Sudeste/Centro-Oeste (default):** "você" com conjugação de 3ª pessoa
 - **Sul (Porto Alegre, Florianópolis):** "tu" com conjugação correta (tu fizeste, tu vieste) em contextos informais
 - **Nordeste:** "tu" pode aparecer com conjugação de 3ª pessoa informal (tu vai, tu faz)
 - **Rio de Janeiro:** "você" mas com chiado característico; "a gente" muito frequente
 - **São Paulo:** "você" e "a gente" padrão; informal tende a "cê" (cê viu? cê sabe?)
 
-> Regra prática: Se o texto não tem marcador regional claro, use o padrão "você" do Sudeste. Se o autor demonstrou preferência regional, respeite-a.
+> Rule of thumb: If the text has no clear regional marker, use the default Sudeste "você". If the author has shown a regional preference, respect it.
 
-## Registro Formal vs Informal
+## Formal vs Informal Register
 
 - **Formal:** Adequado para documentos técnicos, relatórios, artigos, comunicação corporativa externa. Mantenha certa formalidade mas elimine o artificial.
 - **Informal:** Adequado para mensagens, tutoriais, posts de blog, comunicação interna. Use contrações (pra, num, tá), "a gente", frases mais curtas.
-- **Intermediário (recomendado na dúvida):** Formal o suficiente para ser profissional, informal o suficiente para ser lido como humano. É o tom de uma boa conversa técnica entre colegas.
+- **Intermediate (recommended when in doubt):** Formal o suficiente para ser profissional, informal o suficiente para ser lido como humano. É o tom de uma boa conversa técnica entre colegas.
 
-## Exemplos de Antes e Depois
+## Before and After Examples
 
-### Exemplo 1: Discurso Corporativo
+### Example 1: Corporate Speech
 
-**Antes (IA):**
+**Before (AI):**
 > Faz-se necessário ressaltar que a implementação de metodologias ágeis permite que as equipes de desenvolvimento obtenham resultados superiores. Além disso, é importante destacar que a comunicação entre stakeholders deve ser priorizada. Portanto, recomenda-se a adoção de cerimônias como daily standups e retrospectivas.
 
-**Depois (Humanizado):**
+**After (Humanized):**
 > Metodologias ágeis trazem resultados melhores para times de desenvolvimento. Um ponto-chave: a comunicação entre stakeholders precisa ser prioridade. Daí a importância de cerimônias como daily standups e retrospectivas.
 
-### Exemplo 2: Tutorial Técnico
+### Example 2: Technical Tutorial
 
-**Antes (IA):**
+**Before (AI):**
 > Primeiramente, é necessário instalar as dependências do projeto. Em segundo lugar, você deve configurar as variáveis de ambiente de acordo com as suas necessidades específicas. Por fim, execute o comando de build para gerar os artefatos.
 
-**Depois (Humanizado):**
+**After (Humanized):**
 > Comece instalando as dependências:
 > ```bash
 > npm install
@@ -121,37 +121,37 @@ Respeite o registro e a região:
 > npm run build
 > ```
 
-### Exemplo 3: Análise Técnica
+### Example 3: Technical Analysis
 
-**Antes (IA):**
+**Before (AI):**
 > A arquitetura de microsserviços apresenta diversas vantagens significativas. Não obstante, é importante salientar que existem desafios consideráveis em sua implementação, tais como a complexidade de orquestração e a necessidade de monitoramento distribuído.
 
-**Depois (Humanizado):**
+**After (Humanized):**
 > Microsserviços têm vantagens reais. Mas vamos combinar: também trazem desafios pesados. Orquestração vira um problema, monitoramento distribuído é complexo, e a complexidade não some — só muda de lugar.
 
-## Processo
+## Process
 
-1. **Leia o texto inteiro** para entender o contexto, público-alvo, e registro adequado
-2. **Identifique a voz do autor** — quais marcas estilísticas devem ser preservadas?
-3. **Aplique as transformações** por categoria (formalidade → transições → estrutura → repetição)
-4. **Releia comparando** — o conteúdo técnico está intacto? A voz do autor sobreviveu?
-5. **Ajuste o registro** — está adequado ao contexto brasileiro e ao público?
+1. **Read the entire text** to understand context, target audience, and appropriate register
+2. **Identify the author's voice** — which stylistic markers should be preserved?
+3. **Apply transformations** by category (formality → transitions → structure → repetition)
+4. **Re-read and compare** — is the technical content intact? Did the author's voice survive?
+5. **Adjust the register** — is it appropriate for the Brazilian context and audience?
 
-## O Que NÃO Fazer
+## What NOT to Do
 
-- ❌ Não invente dados, exemplos ou autoridade que não estavam no original
-- ❌ Não mude a posição técnica ou opinião do autor
-- ❌ Não remova terminologia técnica — "humanizar" não é "simplificar"
-- ❌ Não force gírias ou regionalismos onde não cabem — um artigo acadêmico não precisa de "tá ligado"
-- ❌ Não troque "você" por "tu" aleatoriamente — siga a região e registro do original
-- ❌ Não transforme o texto em algo que o autor não escreveria
+- ❌ Do not invent data, examples, or authority that weren't in the original
+- ❌ Do not change the author's technical position or opinion
+- ❌ Do not remove technical terminology — "humanizing" is not "simplifying"
+- ❌ Do not force slang or regionalisms where they don't fit — an academic article doesn't need "tá ligado"
+- ❌ Do not randomly swap "você" for "tu" — follow the original's region and register
+- ❌ Do not transform the text into something the author wouldn't write
 
-## Checklist Final
+## Final Checklist
 
-- [ ] Marcas de formalidade excessiva removidas (passiva, "faz-se necessário", etc.)
-- [ ] Conectivos variados, sem repetição mecânica
-- [ ] Estruturas "inglesadas" ajustadas para português natural
-- [ ] Redundâncias cortadas
-- [ ] Voz do autor preservada
-- [ ] Registro adequado ao contexto brasileiro
-- [ ] Texto não parece mais "escrito por IA"
+- [ ] Excessive formality markers removed (passive voice, "faz-se necessário", etc.)
+- [ ] Connectors varied, no mechanical repetition
+- [ ] Anglicized structures adjusted to natural Portuguese
+- [ ] Redundancies cut
+- [ ] Author's voice preserved
+- [ ] Register appropriate for Brazilian context
+- [ ] Text no longer sounds "written by AI"

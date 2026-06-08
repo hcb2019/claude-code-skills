@@ -4,12 +4,12 @@ description: Compacta a conversa atual em um documento de passagem de bastão pa
 argument-hint: "Para que será usada a próxima sessão?"
 ---
 
-Escreva um documento de passagem de bastão resumindo a conversa atual para que um novo agente possa continuar o trabalho. Salve no diretório temporário do sistema operacional do usuário — não no workspace atual.
+Write a handoff document summarizing the current conversation so a new agent can continue the work. Save to the user's operating system temporary directory — not the current workspace.
 
-Inclua uma seção "skills sugeridas" no documento, que sugere quais skills o agente deve invocar.
+Include a "suggested skills" section in the document, suggesting which skills the agent should invoke.
 
-Não duplique conteúdo já capturado em outros artefatos (PRDs, planos, ADRs, issues, commits, diffs). Referencie-os por caminho ou URL.
+Do not duplicate content already captured in other artifacts (PRDs, plans, ADRs, issues, commits, diffs). Reference them by path or URL.
 
-Remova qualquer informação sensível, como chaves de API, senhas ou informações pessoais identificáveis (ex: CPF, CNPJ).
+Remove any sensitive information such as API keys, passwords, or personally identifiable information (e.g., CPF, CNPJ).
 
-Se o usuário passou argumentos, trate-os como uma descrição do foco da próxima sessão e adapte o documento de acordo.
+If the user passed arguments, treat them as a description of the next session's focus and tailor the document accordingly.

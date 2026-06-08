@@ -4,4 +4,4 @@ description: Diga ao agente para dar um passo atrás e fornecer contexto mais am
 disable-model-invocation: true
 ---
 
-Não conheço bem esta área do código. Suba um nível de abstração. Me dê um mapa de todos os módulos e chamadores relevantes, usando o vocabulário do glossário de domínio do projeto.
+I'm not familiar with this area of the code. Go up one level of abstraction. Give me a map of all relevant modules and callers, using the vocabulary from the project's domain glossary.

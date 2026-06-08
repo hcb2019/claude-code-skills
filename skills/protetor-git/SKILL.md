@@ -3,42 +3,42 @@ name: git-guardrails-claude-code
 description: Configura hooks do Claude Code para bloquear comandos git perigosos (push, reset --hard, clean, branch -D, etc.) antes que sejam executados. Use quando o usuário quiser prevenir operações git destrutivas, adicionar hooks de segurança git ou bloquear git push/reset no Claude Code.
 ---
 
-# Configurar Guardrails do Git
+# Set Up Git Guardrails
 
-Configura um hook PreToolUse que intercepta e bloqueia comandos git perigosos antes que o Claude os execute.
+Configure a PreToolUse hook that intercepts and blocks dangerous git commands before Claude executes them.
 
-## O Que É Bloqueado
+## What Gets Blocked
 
-- `git push` (todas as variantes incluindo `--force`)
+- `git push` (all variants including `--force`)
 - `git reset --hard`
 - `git clean -f` / `git clean -fd`
 - `git branch -D`
 - `git checkout .` / `git restore .`
 
-Quando bloqueado, o Claude vê uma mensagem informando que não tem autorização para acessar esses comandos.
+When blocked, Claude sees a message stating it is not authorized to access those commands.
 
-## Passos
+## Steps
 
-### 1. Perguntar o escopo
+### 1. Ask about scope
 
-Pergunte ao usuário: instalar para **apenas este projeto** (`.claude/settings.json`) ou **todos os projetos** (`~/.claude/settings.json`)?
+Ask the user: install for **this project only** (`.claude/settings.json`) or **all projects** (`~/.claude/settings.json`)?
 
-### 2. Copiar o script do hook
+### 2. Copy the hook script
 
-O script empacotado está em: [scripts/block-dangerous-git.sh](scripts/block-dangerous-git.sh)
+The packaged script is at: [scripts/block-dangerous-git.sh](scripts/block-dangerous-git.sh)
 
-Copie-o para o local de destino baseado no escopo:
+Copy it to the target location based on scope:
 
-- **Projeto**: `.claude/hooks/block-dangerous-git.sh`
+- **Project**: `.claude/hooks/block-dangerous-git.sh`
 - **Global**: `~/.claude/hooks/block-dangerous-git.sh`
 
-Torne-o executável com `chmod +x`.
+Make it executable with `chmod +x`.
 
-### 3. Adicionar hook às configurações
+### 3. Add hook to settings
 
-Adicione ao arquivo de configurações apropriado:
+Add to the appropriate settings file:
 
-**Projeto** (`.claude/settings.json`):
+**Project** (`.claude/settings.json`):
 
 ```json
 {
@@ -78,18 +78,18 @@ Adicione ao arquivo de configurações apropriado:
 }
 ```
 
-Se o arquivo de configurações já existir, mescle o hook no array `hooks.PreToolUse` existente — não sobrescreva outras configurações.
+If the settings file already exists, merge the hook into the existing `hooks.PreToolUse` array — do not overwrite other settings.
 
-### 4. Perguntar sobre customização
+### 4. Ask about customization
 
-Pergunte se o usuário quer adicionar ou remover padrões da lista de bloqueio. Edite o script copiado de acordo.
+Ask the user whether they want to add or remove patterns from the blocklist. Edit the copied script accordingly.
 
-### 5. Verificar
+### 5. Verify
 
-Execute um teste rápido:
+Run a quick test:
 
 ```bash
-echo '{"tool_input":{"command":"git push origin main"}}' | <caminho-para-o-script>
+echo '{"tool_input":{"command":"git push origin main"}}' | <path-to-script>
 ```
 
-Deve sair com código 2 e imprimir uma mensagem BLOQUEADO no stderr.
+Should exit with code 2 and print a BLOCKED message to stderr.

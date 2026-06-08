@@ -3,40 +3,40 @@ name: setup-pre-commit
 description: Configura hooks de pre-commit com Husky, lint-staged (Prettier), verificação de tipos e testes no repositório atual. Use quando o usuário quiser adicionar hooks de pre-commit, configurar Husky, configurar lint-staged ou adicionar formatação/verificação de tipos/testes no momento do commit.
 ---
 
-# Configurar Hooks de Pre-Commit
+# Set Up Pre-Commit Hooks
 
-## O Que É Configurado
+## What Gets Configured
 
-- **Husky** hook de pre-commit
-- **lint-staged** executando Prettier em todos os arquivos staged
-- **Prettier** config (se ausente)
-- Scripts de **typecheck** e **test** no hook de pre-commit
+- **Husky** pre-commit hook
+- **lint-staged** running Prettier on all staged files
+- **Prettier** config (if absent)
+- **typecheck** and **test** scripts in the pre-commit hook
 
-## Passos
+## Steps
 
-### 1. Detectar gerenciador de pacotes
+### 1. Detect package manager
 
-Verifique por `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), `yarn.lock` (yarn), `bun.lockb` (bun). Use o que estiver presente. Padrão: npm se não estiver claro.
+Check for `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), `yarn.lock` (yarn), `bun.lockb` (bun). Use whatever is present. Default: npm if unclear.
 
-### 2. Instalar dependências
+### 2. Install dependencies
 
-Instale como devDependencies:
+Install as devDependencies:
 
 ```
 husky lint-staged prettier
 ```
 
-### 3. Inicializar Husky
+### 3. Initialize Husky
 
 ```bash
 npx husky init
 ```
 
-Isso cria o diretório `.husky/` e adiciona `prepare: "husky"` ao package.json.
+This creates the `.husky/` directory and adds `prepare: "husky"` to package.json.
 
-### 4. Criar `.husky/pre-commit`
+### 4. Create `.husky/pre-commit`
 
-Escreva este arquivo (não precisa de shebang para Husky v9+):
+Write this file (no shebang needed for Husky v9+):
 
 ```
 npx lint-staged
@@ -44,9 +44,9 @@ npm run typecheck
 npm run test
 ```
 
-**Adapte**: Substitua `npm` pelo gerenciador de pacotes detectado. Se o repositório não tiver script `typecheck` ou `test` no package.json, omita essas linhas e avise o usuário.
+**Adapt**: Replace `npm` with the detected package manager. If the repository doesn't have a `typecheck` or `test` script in package.json, omit those lines and warn the user.
 
-### 5. Criar `.lintstagedrc`
+### 5. Create `.lintstagedrc`
 
 ```json
 {
@@ -54,9 +54,9 @@ npm run test
 }
 ```
 
-### 6. Criar `.prettierrc` (se ausente)
+### 6. Create `.prettierrc` (if absent)
 
-Crie apenas se não existir config do Prettier. Use estes padrões:
+Create only if no Prettier config exists. Use these defaults:
 
 ```json
 {
@@ -70,22 +70,22 @@ Crie apenas se não existir config do Prettier. Use estes padrões:
 }
 ```
 
-### 7. Verificar
+### 7. Verify
 
-- [ ] `.husky/pre-commit` existe e é executável
-- [ ] `.lintstagedrc` existe
-- [ ] Script `prepare` no package.json é `"husky"`
-- [ ] Config do `prettier` existe
-- [ ] Execute `npx lint-staged` para verificar se funciona
+- [ ] `.husky/pre-commit` exists and is executable
+- [ ] `.lintstagedrc` exists
+- [ ] `prepare` script in package.json is `"husky"`
+- [ ] `prettier` config exists
+- [ ] Run `npx lint-staged` to verify it works
 
-### 8. Commitar
+### 8. Commit
 
-Adicione todos os arquivos alterados/criados e faça commit com a mensagem: `Add pre-commit hooks (husky + lint-staged + prettier)`
+Add all changed/created files and commit with message: `Add pre-commit hooks (husky + lint-staged + prettier)`
 
-Isso executará os novos hooks de pre-commit — um bom smoke test de que tudo funciona.
+This will run the new pre-commit hooks — a good smoke test that everything works.
 
-## Notas
+## Notes
 
-- Husky v9+ não precisa de shebangs nos arquivos de hook
-- `prettier --ignore-unknown` pula arquivos que o Prettier não consegue parsear (imagens, etc.)
-- O pre-commit executa lint-staged primeiro (rápido, apenas arquivos staged), depois typecheck e testes completos
+- Husky v9+ doesn't need shebangs in hook files
+- `prettier --ignore-unknown` skips files Prettier can't parse (images, etc.)
+- The pre-commit runs lint-staged first (fast, staged files only), then full typecheck and tests

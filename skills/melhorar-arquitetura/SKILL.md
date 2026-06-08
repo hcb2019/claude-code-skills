@@ -3,79 +3,79 @@ name: improve-codebase-architecture
 description: Encontra oportunidades de aprofundamento em um código, informado pela linguagem de domínio no CONTEXT.md e pelas decisões em docs/adr/. Use quando o usuário quiser melhorar a arquitetura, encontrar oportunidades de refatoração, consolidar módulos fortemente acoplados ou tornar o código mais testável e navegável por IA.
 ---
 
-# Melhorar Arquitetura do Código
+# Improve Codebase Architecture
 
-Exponha fricções arquiteturais e proponha **oportunidades de aprofundamento** — refatorações que transformam módulos rasos em módulos profundos. O objetivo é testabilidade e navegabilidade por IA.
+Expose architectural friction and propose **deepening opportunities** — refactors that turn shallow modules into deep modules. The goal is testability and AI navigability.
 
-## Glossário
+## Glossary
 
-Use estes termos exatamente em cada sugestão. Linguagem consistente é o ponto central — não desvie para "componente", "serviço", "API" ou "fronteira". Definições completas em [LINGUAGEM.md](LINGUAGEM.md).
+Use these terms exactly in every suggestion. Consistent language is the focal point — do not drift into "component," "service," "API," or "boundary." Full definitions in [LINGUAGEM.md](LINGUAGEM.md).
 
-- **Módulo** — qualquer coisa com uma interface e uma implementação (função, classe, pacote, slice).
-- **Interface** — tudo que um chamador precisa saber para usar o módulo: tipos, invariantes, modos de erro, ordenação, configuração. Não apenas a assinatura de tipo.
-- **Implementação** — o código interno.
-- **Profundidade** — alavancagem na interface: muito comportamento atrás de uma interface pequena. **Profundo** = alta alavancagem. **Raso** = interface quase tão complexa quanto a implementação.
-- **Costura** — onde uma interface vive; um lugar onde o comportamento pode ser alterado sem editar no local. (Use este termo, não "fronteira".)
-- **Adaptador** — uma coisa concreta que satisfaz uma interface em uma costura.
-- **Alavancagem** — o que os chamadores ganham com profundidade.
-- **Localidade** — o que mantenedores ganham com profundidade: mudança, bugs, conhecimento concentrados em um lugar.
+- **Module** — anything with an interface and an implementation (function, class, package, slice).
+- **Interface** — everything a caller needs to know to use the module: types, invariants, error modes, ordering, configuration. Not just the type signature.
+- **Implementation** — the internal code.
+- **Depth** — leverage at the interface: lots of behavior behind a small interface. **Deep** = high leverage. **Shallow** = interface nearly as complex as the implementation.
+- **Seam** — where an interface lives; a place where behavior can be changed without editing in place. (Use this term, not "boundary.")
+- **Adapter** — a concrete thing that satisfies an interface at a seam.
+- **Leverage** — what callers gain from depth.
+- **Locality** — what maintainers gain from depth: change, bugs, knowledge concentrated in one place.
 
-Princípios-chave (veja [LINGUAGEM.md](LINGUAGEM.md) para a lista completa):
+Key principles (see [LINGUAGEM.md](LINGUAGEM.md) for the full list):
 
-- **Teste de deleção**: imagine deletar o módulo. Se a complexidade desaparece, era um repassador. Se a complexidade reaparece em N chamadores, estava se pagando.
-- **A interface é a superfície de teste.**
-- **Um adaptador = costura hipotética. Dois adaptadores = costura real.**
+- **Deletion test**: imagine deleting the module. If the complexity disappears, it was a pass-through. If the complexity reappears in N callers, it was pulling its weight.
+- **The interface is the test surface.**
+- **One adapter = hypothetical seam. Two adapters = real seam.**
 
-Esta skill é *informada* pelo modelo de domínio do projeto. A linguagem de domínio dá nomes a boas costuras; ADRs registram decisões que a skill não deve re-litigar.
+This skill is *informed* by the project's domain model. The domain language names good seams; ADRs record decisions the skill should not re-litigate.
 
-## Processo
+## Process
 
-### 1. Explorar
+### 1. Explore
 
-Leia primeiro o glossário de domínio do projeto e quaisquer ADRs na área em que está atuando.
+First read the project's domain glossary and any ADRs in the area you're operating in.
 
-Então use a ferramenta Agent com `subagent_type=Explore` para percorrer o código. Não siga heurísticas rígidas — explore organicamente e note onde você experimenta fricção:
+Then use the Agent tool with `subagent_type=Explore` to traverse the code. Do not follow rigid heuristics — explore organically and note where you experience friction:
 
-- Onde entender um conceito exige saltitar entre muitos módulos pequenos?
-- Onde módulos são **rasos** — interface quase tão complexa quanto a implementação?
-- Onde funções puras foram extraídas apenas para testabilidade, mas os bugs reais se escondem em como são chamadas (sem **localidade**)?
-- Onde módulos fortemente acoplados vazam através de suas costuras?
-- Quais partes do código estão não testadas, ou difíceis de testar através de sua interface atual?
+- Where does understanding a concept require jumping between many small modules?
+- Where are modules **shallow** — interface nearly as complex as the implementation?
+- Where were pure functions extracted just for testability, but the real bugs hide in how they are called (lacking **locality**)?
+- Where do tightly coupled modules leak through their seams?
+- Which parts of the code are untested, or hard to test through their current interface?
 
-Aplique o **teste de deleção** a qualquer coisa que você suspeite ser raso: deletar concentraria complexidade ou apenas a moveria? Um "sim, concentra" é o sinal que você quer.
+Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity or just move it? A "yes, it concentrates" is the signal you want.
 
-### 2. Apresentar candidatos como relatório HTML
+### 2. Present candidates as an HTML report
 
-Escreva um arquivo HTML autocontido no diretório temporário do sistema operacional para que nada caia no repositório. Resolva o dir temp de `$TMPDIR`, fallback para `/tmp` (ou `%TEMP%` no Windows), e escreva em `<tmpdir>/revisao-arquitetura-<timestamp>.html` para que cada execução gere um arquivo novo. Abra para o usuário — `xdg-open <caminho>` no Linux, `open <caminho>` no macOS, `start <caminho>` no Windows — e diga o caminho absoluto.
+Write a self-contained HTML file in the OS temp directory so nothing lands in the repository. Resolve temp dir from `$TMPDIR`, fallback to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run produces a fresh file. Open it for the user — `xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows — and say the absolute path.
 
-O relatório usa **Tailwind via CDN** para layout e estilo, e **Mermaid via CDN** para diagramas onde um grafo/fluxo/sequência comunica a estrutura de forma confiável. Misture Mermaid com visuais CSS/SVG artesanais — use Mermaid quando relacionamentos são em forma de grafo (grafos de chamada, dependências, sequências), e divs/SVG artesanais quando quiser algo mais editorial (diagramas de massa, seções transversais, animações de colapso). Cada candidato recebe uma **visualização antes/depois**. Seja visual.
+The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence communicates structure reliably. Mix Mermaid with handcrafted CSS/SVG visuals — use Mermaid when relationships are graph-shaped (call graphs, dependencies, sequences), and handcrafted divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualization**. Be visual.
 
-Para cada candidato, o mesmo template de antes, mas renderizado como um card:
+For each candidate, the same template as before, but rendered as a card:
 
-- **Arquivos** — quais arquivos/módulos estão envolvidos
-- **Problema** — por que a arquitetura atual está causando fricção
-- **Solução** — descrição em linguagem simples do que mudaria
-- **Benefícios** — explicados em termos de localidade e alavancagem, e como os testes melhorariam
-- **Diagrama Antes / Depois** — lado a lado, desenhado artesanalmente, ilustrando a superficialidade e o aprofundamento
-- **Força da recomendação** — um de `Forte`, `Vale explorar`, `Especulativo`, renderizado como badge
+- **Files** — which files/modules are involved
+- **Problem** — why the current architecture is causing friction
+- **Solution** — plain-language description of what would change
+- **Benefits** — explained in terms of locality and leverage, and how tests would improve
+- **Before / After Diagram** — side by side, handcrafted, illustrating the shallowness and the deepening
+- **Recommendation strength** — one of `Strong`, `Worth exploring`, `Speculative`, rendered as a badge
 
-Termine o relatório com uma seção **Recomendação principal**: qual candidato você atacaria primeiro e por quê.
+End the report with a **Top recommendation** section: which candidate you'd tackle first and why.
 
-**Use vocabulário do CONTEXT.md para o domínio, e vocabulário de [LINGUAGEM.md](LINGUAGEM.md) para a arquitetura.** Se `CONTEXT.md` define "Pedido", fale sobre "o módulo de entrada de Pedidos" — não "o FooBarHandler", e não "o serviço de Pedido."
+**Use vocabulary from CONTEXT.md for the domain, and vocabulary from [LINGUAGEM.md](LINGUAGEM.md) for the architecture.** If `CONTEXT.md` defines "Order," talk about "the Order entry module" — not "the FooBarHandler," and not "the Order service."
 
-**Conflitos de ADR**: se um candidato contradiz uma ADR existente, só o apresente quando a fricção for real o suficiente para justificar revisitar a ADR. Marque claramente no card (ex: um alerta: *"contradiz ADR-0007 — mas vale reabrir porque…"*). Não liste toda refatoração teórica que uma ADR proíbe.
+**ADR conflicts**: if a candidate contradicts an existing ADR, only present it when the friction is real enough to justify revisiting the ADR. Mark it clearly on the card (e.g., an alert: *"contradicts ADR-0007 — but worth reopening because…"*). Do not list every theoretical refactor that an ADR prohibits.
 
-Veja [RELATORIO-HTML.md](RELATORIO-HTML.md) para o scaffold HTML completo, padrões de diagrama e orientação de estilo.
+See [RELATORIO-HTML.md](RELATORIO-HTML.md) for the full HTML scaffold, diagram patterns, and style guidance.
 
-NÃO proponha interfaces ainda. Após o arquivo ser escrito, pergunte ao usuário: "Qual destes você gostaria de explorar?"
+DO NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
 
-### 3. Loop de sabatina
+### 3. Grilling loop
 
-Quando o usuário escolher um candidato, entre em uma conversa de sabatina. Percorra a árvore de design com ele — restrições, dependências, o formato do módulo aprofundado, o que fica atrás da costura, quais testes sobrevivem.
+When the user picks a candidate, enter a grilling conversation. Walk the design tree with them — constraints, dependencies, the shape of the deepened module, what lives behind the seam, which tests survive.
 
-Efeitos colaterais acontecem inline conforme as decisões se cristalizam:
+Side effects happen inline as decisions crystallize:
 
-- **Nomeando um módulo aprofundado com um conceito que não está no `CONTEXT.md`?** Adicione o termo ao `CONTEXT.md` — mesma disciplina do `/entrevista-com-docs` (veja [FORMATO-CONTEXT.md](../entrevista-com-docs/FORMATO-CONTEXT.md)). Crie o arquivo sob demanda se não existir.
-- **Afiando um termo vago durante a conversa?** Atualize o `CONTEXT.md` ali mesmo.
-- **Usuário rejeita o candidato com uma razão sólida?** Ofereça uma ADR, enquadrada como: *"Quer que eu registre isso como ADR para que revisões de arquitetura futuras não sugiram de novo?"* Ofereça apenas quando a razão for realmente necessária para um explorador futuro evitar re-sugerir a mesma coisa — pule razões efêmeras ("não vale a pena agora") e auto-evidentes. Veja [FORMATO-ADR.md](../entrevista-com-docs/FORMATO-ADR.md).
-- **Quer explorar interfaces alternativas para o módulo aprofundado?** Veja [DESIGN-DE-INTERFACE.md](DESIGN-DE-INTERFACE.md).
+- **Naming a deepened module with a concept not in `CONTEXT.md`?** Add the term to `CONTEXT.md` — same discipline as `/grill-with-docs` (see [FORMATO-CONTEXT.md](../entrevista-com-docs/FORMATO-CONTEXT.md)). Create the file on demand if it doesn't exist.
+- **Sharpening a vague term during the conversation?** Update `CONTEXT.md` right there.
+- **User rejects the candidate with a solid reason?** Offer an ADR, framed as: *"Do you want me to record this as an ADR so future architecture reviews don't suggest it again?"* Only offer when the reason is genuinely necessary for a future explorer to avoid re-suggesting the same thing — skip ephemeral reasons ("not worth it right now") and self-evident ones. See [FORMATO-ADR.md](../entrevista-com-docs/FORMATO-ADR.md).
+- **Want to explore alternative interfaces for the deepened module?** See [DESIGN-DE-INTERFACE.md](DESIGN-DE-INTERFACE.md).
