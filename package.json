@@ -1,0 +1,43 @@
+{
+  "name": "@hernandoia/claude-code-skills",
+  "version": "1.0.0",
+  "description": "20 skills profissionais em português para Claude Code — debugging, TDD, arquitetura, code review e mais. Primeiro pacote de skills para desenvolvedores brasileiros.",
+  "license": "MIT",
+  "author": {
+    "name": "Hernando",
+    "email": "hernando@hernando.ia",
+    "url": "https://hernandoia.com"
+  },
+  "homepage": "https://hernandoia.com/produtos/claude-code-skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hcb2019/claude-code-skills"
+  },
+  "keywords": [
+    "claude-code",
+    "claude",
+    "ai-agent",
+    "skills",
+    "portuguese",
+    "brasil",
+    "developer-tools",
+    "software-engineering",
+    "tdd",
+    "debugging",
+    "code-review",
+    "cursor",
+    "windsurf",
+    "agent-skills"
+  ],
+  "bin": {
+    "claude-code-skills": "./install.sh"
+  },
+  "files": [
+    "skills/",
+    "install.sh",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=16"
+  }
+}
